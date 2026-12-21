@@ -13,7 +13,7 @@ running server rather than from a specification.
 :::
 
 ::: info Protocol 3
-Plugin 0.9.0 hosts abap2UI5 `1.152.0` and uses protocol 3, introduced with
+Plugin 0.10.0 hosts abap2UI5 `1.152.0` and uses protocol 3, introduced with
 plugin 0.8.0. The historical examples below use the 0.8 runtime. The default
 message box type changed from `show` to `information` in 0.9.0.
 :::

@@ -16,7 +16,7 @@ from `@cap2ui5/cds-plugin` and [`purgeAgentLog`](../guide/agents#retention)
 from `@cap2ui5/agent`.
 
 For an alternative with typed state, request-local dependencies, a view and
-named event handlers, see the [`defineScreen` example](https://github.com/cap2UI5/cap2UI5/blob/v0.9.0/examples/bookshop/srv/apps/books.js).
+named event handlers, see the [`defineScreen` example](https://github.com/cap2UI5/cap2UI5/blob/v0.10.0/examples/bookshop/srv/apps/books.js).
 
 ## `defineApp(name, class, opts?)`
 

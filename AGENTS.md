@@ -64,11 +64,11 @@ against the repos, don't guess):
 | [abap2UI5/abap2UI5](https://github.com/abap2UI5/abap2UI5) | the framework itself, in ABAP. Downported and transpiled, it is published as `@abap2ui5/node-runtime` |
 | [cap2UI5/docs](https://github.com/cap2UI5/docs) | this site |
 
-Stable targets `@cap2ui5/cds-plugin@0.9.0` (Node ≥ 22, CAP ≥ 9),
-`@abap2ui5/node-runtime@1.152.0` and `@cap2ui5/samples@0.5.1`.
+Stable targets `@cap2ui5/cds-plugin@0.10.0` (Node ≥ 22, CAP ≥ 9),
+`@abap2ui5/node-runtime@1.152.0` and `@cap2ui5/samples@0.5.2`.
 The 76 samples come from the upstream 1.151.0 snapshot. Their peer range
-is `^0.8.0 || ^0.9.0`. The optional agent and ABAP translator are separate
-packages at 0.9.0, each requiring the 0.9 plugin.
+is `^0.8.0 || ^0.9.0 || ^0.10.0`. The optional agent and ABAP translator are separate
+packages at 0.10.0, each requiring the 0.10 plugin.
 
 **The site describes two things, and says which is which.** verify-refs
 compares against the cap2UI5 checkout it is given — the published release in CI — so that

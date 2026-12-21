@@ -2,7 +2,7 @@
 
 A table filled from your own CDS entity, and a row that can be written back.
 This example uses `defineApp`. For a version with `defineScreen` and server-side
-paging, see the [bookshop](https://github.com/cap2UI5/cap2UI5/blob/v0.9.0/examples/bookshop/srv/apps/books.js).
+paging, see the [bookshop](https://github.com/cap2UI5/cap2UI5/blob/v0.10.0/examples/bookshop/srv/apps/books.js).
 
 ```js
 // srv/apps/books.js

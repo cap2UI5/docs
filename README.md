@@ -44,7 +44,7 @@ MIT — see [LICENSE](./LICENSE).
 
 ## Release channels
 
-Use cap2UI5 tag v0.9.0 for stable, abap2UI5 tag 1.152.0 for abap-stable and
+Use cap2UI5 tag v0.10.0 for stable, abap2UI5 tag 1.152.0 for abap-stable and
 cap2UI5 main for the development API. Both CI workflows pin the first two
 by full commit. Update both workflows, the stable version assertions in
 scripts/reference.mjs, the version page and the quickstart together when
