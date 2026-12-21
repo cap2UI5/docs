@@ -11,9 +11,12 @@ it has [a page of its own](../guide/user-exit).
 The package also exports `z2ui5_cl_ui5_view_builder` — abap2UI5's view
 builder, see [Views](../guide/views) — and `z2ui5_if_client`, the client's
 constants as an ABAP app reads them (`z2ui5_if_client.cs_event.set_title`).
-For a project's own scheduled job there are two more:
-[`purgeAgentLog`](../guide/agents#retention), since 0.5.0, and
-[`purgeDrafts`](../reference/database#purgedrafts), since 0.6.0.
+For scheduled cleanup, import [`purgeDrafts`](../reference/database#purgedrafts)
+from `@cap2ui5/cds-plugin` and [`purgeAgentLog`](../guide/agents#retention)
+from `@cap2ui5/agent`.
+
+For an alternative with typed state, request-local dependencies, a view and
+named event handlers, see the [`defineScreen` example](https://github.com/cap2UI5/cap2UI5/blob/v0.9.0/examples/bookshop/srv/apps/books.js).
 
 ## `defineApp(name, class, opts?)`
 
@@ -44,10 +47,10 @@ defineApp(ZCL_HELLO): the class needs a main( client ) method
 `client` is abap2UI5's `z2ui5_if_client`, by its own method names — see
 [`client`](./client).
 
-### `main(client)` is synchronous
+### When to use `async main(client)`
 
-No `async`, no `await` for anything the framework offers. Make it `async` only
-when **your app** does I/O:
+Use `async` for database calls, `await client.get_app(id)` and
+`await client.app_state_get_href()`. Simple screens can stay synchronous.
 
 ```js
 async main(client) {

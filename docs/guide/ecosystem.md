@@ -9,7 +9,7 @@ owns what saves time when something breaks.
 |---|---|
 | [**abap2UI5/abap2UI5**](https://github.com/abap2UI5/abap2UI5) | the framework itself: the ABAP sources and the UI5 shell. Everything cap2UI5 runs comes from here |
 | [**cap2UI5/cap2UI5**](https://github.com/cap2UI5/cap2UI5) | the plugin. `plugin/` is the npm package `@cap2ui5/cds-plugin`; `examples/bookshop` is a CAP project using it; `runtime/` is a stand-in for `@abap2ui5/node-runtime` that the repository's own tests build from upstream |
-| [**cap2UI5/samples**](https://github.com/cap2UI5/samples) | abap2UI5's samples as cap2UI5 apps, each translated from its ABAP original by `npx --no-install cap2ui5 abap2js` — the npm package `@cap2ui5/samples` |
+| [**cap2UI5/samples**](https://github.com/cap2UI5/samples) | abap2UI5's samples as cap2UI5 apps, 72 translated with `@cap2ui5/abap2js` and four ported by hand — the npm package `@cap2ui5/samples` |
 | [**cap2UI5/docs**](https://github.com/cap2UI5/docs) | this site |
 
 The decisions that led to the current design are in the plugin repository,
@@ -27,16 +27,17 @@ abap2UI5 builds itself.
 
 | | |
 |---|---|
-| `@cap2ui5/cds-plugin` | the plugin — about 4,600 lines of code in 0.8.0 (counted without comments and blank lines), some 2,000 of them the ABAP translator `abap2js`, plus about 2,500 vendored unchanged from abap2UI5's MCP server for the agent endpoint. Mounts the route, implements the draft store over a CDS entity, turns a JS class into something the runtime can call, and serves the [agent endpoint](./agents) |
+| `@cap2ui5/cds-plugin` | Registers apps, mounts the CAP route and stores drafts |
+| `@cap2ui5/abap2js` | Optional [ABAP translator](./migration-from-abap2ui5) |
+| `@cap2ui5/agent` | Optional [MCP tools and audit log](./agents) |
 | `@abap2ui5/node-runtime` | abap2UI5: upstream's ABAP, downported and transpiled over open-abap, with the UI5 frontend, which the page its GET answers with loads from the same route — backend and frontend from one commit. Since 0.8.0 it also brings what a Node host needs: the plugin boots it, queues the roundtrips, keeps stateful sessions and gzips through the package's own entry point |
 | `@cap2ui5/samples` | abap2UI5's samples as cap2UI5 apps. Optional: added to a project, they run beside its own apps — see [Apps from a package](./project-structure#apps-from-a-package) |
 
-All three are on npm: `@cap2ui5/cds-plugin` 0.8.0, the version this site
-describes (Node ≥ 22, `@sap/cds` ≥ 9 as a peer), `@abap2ui5/node-runtime`, of
-which the plugin pins one release exactly (`1.151.0` for 0.8.0), and
-`@cap2ui5/samples` 0.5.0, whose peer range is plugin `^0.8.0`.
-`npm add @cap2ui5/cds-plugin` installs the first two — see the
-[Quickstart](./getting-started). Up to 0.2.0 the plugin was the unscoped
+Plugin 0.9.0 installs runtime `1.152.0`. Use the same minor version for the
+agent and translator. Samples 0.5.1 support both the 0.8 and 0.9 plugin lines.
+See [Versions](./versions) for install commands.
+
+Up to 0.2.0 the plugin was the unscoped
 package `cap2ui5`. On npm that name is now only a deprecated placeholder that
 installs nothing usable; its `cap2ui5` command prints where to go instead.
 
@@ -44,8 +45,8 @@ installs nothing usable; its `cap2ui5` command prints where to go instead.
 
 **Owns:** the CAP route and its authentication guard, `cap2ui5.Drafts` and the
 draft store over it, `defineApp` and the client that maps a JavaScript app
-onto `z2ui5_if_client`, the two ABI gates, and — since 0.5.0 — the agent
-endpoint's policy and audit log (`cap2ui5.AgentLog`). The queue that runs
+onto `z2ui5_if_client` and the two ABI gates. The separate agent package
+provides the endpoint policy and `cap2ui5.AgentLog`. The queue that runs
 roundtrips one at a time and the per-user session layer for stateful ABAP
 apps were the plugin's in 0.5.0 to 0.7.0; from 0.8.0 on they are the runtime
 package's own (`exclusive( )`, `withSession( )`), which the plugin calls, and

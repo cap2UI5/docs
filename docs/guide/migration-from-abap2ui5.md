@@ -94,12 +94,12 @@ named: `client._bind("name")`. A cell of a table is
 **Some answers come after `main()`.** What `_event()`, a `_bind()` with
 options and `follow_up_action()` in a view attribute return is a placeholder
 that becomes the wire after `main()` returns — embed it as it is. `main()`
-stays synchronous; make it `async` only for your own I/O.
+can stay synchronous for simple screens. Use `async main(client)` for
+I/O and for the following calls in 0.9.0.
 
-**`client.get_app( id )`** answers the app behind a draft id as a handle whose
-fields can be written — `app.backend_event = "…"`, then
-`client.nav_app_leave(app)` — but not read. Reading the other app is
-`client.get_app_prev()`, as plain values.
+**`await client.get_app(id)`** loads the other app so you can read and
+write its fields. **`await client.app_state_get_href()`** creates a link
+to the current state.
 
 **`client.nav_app_call( app, fields )`** presets the called app's fields —
 what an ABAP app does between `NEW` and `nav_app_call( )`.
@@ -138,16 +138,16 @@ in ABAP: `check_on_init()` is this instance's first roundtrip only, and
 
 ## Translate it: `cap2ui5 abap2js`
 
-Because the client and the view builder are abap2UI5's own, an app class
-translates line for line — and the plugin does it:
+In 0.9.0 the translator ships separately and installs the ABAP parser
+as a dependency. Add it to the CAP project that uses the plugin.
 
 ```bash
-npm add -D @abaplint/core      # once: the ABAP parser it reads with
+npm add -D @cap2ui5/abap2js@0.9.0
 npx --no-install cap2ui5 abap2js src/zcl_my_app.clas.abap --out srv/apps
 ```
 
 It needs `@cap2ui5/cds-plugin` installed in the project: `--no-install` makes
-npx run the `cap2ui5` of the project's `@cap2ui5/cds-plugin` or fail — never
+npx run the `cap2ui5` of the project's `@cap2ui5/abap2js` or fail — never
 download one. In a `package.json` script the command is
 `cap2ui5 abap2js …`, which runs the installed one as well.
 
@@ -174,10 +174,10 @@ by index — `itab[ n ]` and `itab[ n ]-component`, the row counted from 1, so
 the app-driven `window_bind_tab( )`, whose `total = mv_total` goes by the
 attribute's name. It refuses `window_get_row( )` and `_bind_edit( )`, which
 the interface no longer has. The options and the details of the translation are in the
-plugin's [README](https://github.com/cap2UI5/cap2UI5/tree/main/plugin#an-abap-app-translated-cap2ui5-abap2js).
+[translator README](https://github.com/cap2UI5/cap2UI5/tree/v0.9.0/abap2js).
 
 How far "line for line" goes is measured, not claimed: the
-[`@cap2ui5/samples`](https://github.com/cap2UI5/samples) package, 0.5.0 on
+[`@cap2ui5/samples`](https://github.com/cap2UI5/samples) package, 0.5.1 on
 npm, follows abap2UI5's samples at 1.151.0: 76 of its 145 samples as cap2UI5
 apps — 72 of them written by `abap2js`, four ported by hand (011, 176, 488 and
 503) — and a differential test serves each beside

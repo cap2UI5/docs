@@ -105,7 +105,7 @@ scratch on every interaction.
   still holds the id of a draft that no longer exists. Reload the tab. To keep
   drafts across restarts, use a SQLite file — see
   [Persistence](./persistence#keep-the-data-across-restarts).
-- **A different user is asking.** Draft rows are bound to their owner and are
+- **A different user is asking.** Since 0.9.0 an inaccessible draft returns HTTP 410, just like a missing or expired draft. Draft rows are bound to their owner and are
   not readable by anyone else — by design (see [Database](../reference/database)).
   A draft id from someone else's session, or from before you logged in as
   someone else, will not load.
@@ -215,9 +215,10 @@ gives that one up rather than let it hold everybody else.
 - **If the 504 has another body**, it is not the plugin's: a proxy or the
   approuter in front gave up first.
 
-A log line `a roundtrip waited … ms behind … other(s)` is the earlier sign of
-the same thing: nothing failed, but somebody's roundtrip stood in the queue
-for a second or more. See
+A log line starting with `a roundtrip took … ms behind … other(s)` reports
+the total time of a slow request that arrived behind others. If you have set
+`max_in_flight` and see HTTP 503 with `cap2ui5 busy`, check the number of
+requests in flight. See
 [Configuration](../reference/configuration#one-roundtrip-at-a-time).
 
 ## Two users see each other's state

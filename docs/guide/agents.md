@@ -25,7 +25,7 @@ restart; a misspelt setting and a `retention` that is no number failing the
 start.
 
 **Read from the code and the plugin's test suite, not run for this page**
-(`examples/bookshop/test/agent.test.mjs` and its siblings in cap2UI5): the
+(`test/project/test/agent.test.mjs` and its siblings in cap2UI5): the
 hourly retention sweep and `purgeAgentLog`, a user without an id, a
 transpiled ABAP app opted in through `apps`, tables, row actions and selection
 dialogs.
@@ -35,7 +35,15 @@ dialogs.
 
 ## Switch it on
 
-The endpoint is **off** until the project says otherwise:
+From 0.9.0, install the agent alongside the matching plugin. Include it
+in production dependencies if the deployed server needs the endpoint.
+
+```sh
+npm add @cap2ui5/cds-plugin@0.9.0 @cap2ui5/agent@0.9.0
+```
+
+Deploy the updated CDS model to a persistent database before use. The
+endpoint stays **off** until you enable it in `package.json`.
 
 ```json
 { "cds": { "requires": { "cap2ui5": { "agent": true } } } }
@@ -176,7 +184,7 @@ The answer is **agent snapshot v1**, specified in the MCP server's
 [docs/agent-snapshot.md](https://github.com/abap2UI5/mcp-server/blob/main/docs/agent-snapshot.md):
 the fields, the actions, the tables, the messages, some static text, and what
 is pending. The plugin does not reimplement it. It carries the MCP server's own
-code, vendored unchanged at a recorded commit in `plugin/lib/agent/vendor/`,
+code, vendored unchanged at a recorded commit in `agent/lib/vendor/`,
 and adds one key — the `"policy"` above.
 
 - `values` address a field by its id, its model path or its name, and a table
@@ -258,9 +266,8 @@ screen does not end up in a log that more people read than saw the screen.
 A row that cannot be written is logged as an error and does not change the
 tool's answer: what the agent did has happened by then.
 
-The entity is in every project's model, whether the endpoint is on or not, and
-in no service — see [Database Model](../reference/database#agentlog)
-for the definition and why the table is unconditional.
+Installing `@cap2ui5/agent` contributes the [audit entity](../reference/database#agentlog)
+even when the endpoint is disabled. The package does not expose it as a service.
 
 ### Retention
 
@@ -274,7 +281,7 @@ fails the agent's call.
 scheduled job of its own sets that and runs the same `DELETE` itself:
 
 ```js
-import { purgeAgentLog } from "@cap2ui5/cds-plugin";
+import { purgeAgentLog } from "@cap2ui5/agent";
 
 const deleted = await purgeAgentLog({ days: 90 });
 ```

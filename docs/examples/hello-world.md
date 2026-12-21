@@ -40,7 +40,7 @@ http://localhost:4004/sap/bc/z2ui5?app_start=ZCL_JS_HELLO
 
 | | |
 |---|---|
-| `import { … } from "@cap2ui5/cds-plugin"` | what the plugin exports: `defineApp`, `t`, the view builder `z2ui5_cl_ui5_view_builder`, the `z2ui5_if_client` constants, `defineExit` for the [user exit](../guide/user-exit), and `abap2js` |
+| `import { … } from "@cap2ui5/cds-plugin"` | what the plugin exports: `defineApp`, `t`, the view builder `z2ui5_cl_ui5_view_builder`, the `z2ui5_if_client` constants, `defineExit` for the [user exit](../guide/user-exit), and `defineScreen` |
 | `defineApp("ZCL_JS_HELLO", …)` | the first argument is the name **on the wire** — what `?app_start=` takes. The file name does not matter |
 | `name = ""` | app state. An empty string types it as `string`, and it survives the roundtrip because the instance is written to `cap2ui5.Drafts` |
 | `main(client)` | synchronous — no `async`, no `await`. `client` is abap2UI5's `z2ui5_if_client`, by its ABAP method names |
