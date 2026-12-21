@@ -1,6 +1,6 @@
 # cap2UI5 — Documentation
 
-VitePress documentation for [**cap2UI5**](https://github.com/cap2UI5/cap2UI5) — the CAP / Node.js port of the [abap2UI5](https://github.com/abap2UI5/abap2UI5) concept. Published at **[cap2ui5.github.io/docs](https://cap2ui5.github.io/docs/)**.
+VitePress documentation for [**cap2UI5**](https://github.com/cap2UI5/cap2UI5) — the CAP plugin hosting the [abap2UI5](https://github.com/abap2UI5/abap2UI5) concept. Published at **[cap2ui5.github.io/docs](https://cap2ui5.github.io/docs/)**.
 
 To try it, follow the [Quickstart](https://cap2ui5.github.io/docs/guide/getting-started): a CAP project, `npm add @cap2ui5/cds-plugin`, `cds watch`.
 
@@ -23,7 +23,7 @@ npm run docs:preview     # → preview server
 ## Check before you commit
 
 ```bash
-CAP2UI5_DIR=/path/to/cap2UI5 npm run check
+CAP2UI5_DIR=../stable ABAP2UI5_DIR=../abap-stable CAP2UI5_NEXT_DIR=../main npm run check:ci
 ```
 
 `npm run check` is `verify-refs` followed by the VitePress build, and it is exactly what CI runs — on every pull request (`.github/workflows/check.yml`) and again on deploy. It is the only gate this repository has on whether the prose is still true about the code:
@@ -41,3 +41,12 @@ The folder scheme, the ground truth about the cap2UI5 repo layout and the rules 
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+
+## Release channels
+
+Use cap2UI5 tag v0.8.0 for stable, abap2UI5 tag 1.151.0 for abap-stable and
+cap2UI5 main for the development API. Both CI workflows pin the first two
+by full commit. Update both workflows, the stable version assertions in
+scripts/reference.mjs, the version page and the quickstart together when
+promoting a release. The daily build parses both declaration files, checks
+core client signatures and generates llms.txt and llms-full.txt from the site.

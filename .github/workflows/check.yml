@@ -10,20 +10,13 @@
 # to run locally, so a green machine and a green CI mean the same thing.
 name: check
 
-# The schedule is for the drift nobody here causes. Every reference check
-# compares this site with cap2UI5's main, and that moves without a push to
-# this repository: a plugin release, a runtime pin, a renamed file. Without
-# it the site went stale in silence - eleven references, when plugin 0.5.0
-# and a runtime pin had landed over there - and the next pull request here,
-# whatever it was about, would have been the one to go red. Once a week the
-# job says so by itself, and workflow_dispatch runs it on demand, right
-# after a plugin release for one.
+# Daily compatibility check for the development API alongside the pinned guide.
 on:
   push:
     branches: [main]
   pull_request:
   schedule:
-    - cron: '17 5 * * 1'   # Mondays 05:17 UTC - off the hour, when Actions is less busy
+    - cron: '17 5 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -53,11 +46,19 @@ jobs:
       # while the FRAMEWORK CLASSES the docs name live in abap2UI5's ABAP —
       # the runtime package is transpiled from it and is assembled rather than
       # committed, so a fresh cap2UI5 checkout has none of those names.
+      - name: Development API
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: cap2UI5/cap2UI5
+          ref: main
+          path: .cap2ui5-next
+          persist-credentials: false
+
       - name: Check out cap2UI5 (reference target)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cap2UI5/cap2UI5
-          ref: main
+          ref: 50013eb2d9f9cf18197d9755bda6c45c0ea2a51f
           path: .cap2ui5-ref
           fetch-depth: 1
 
@@ -65,7 +66,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: abap2UI5/abap2UI5
-          ref: main
+          ref: 354abebecc38d4b8e28fda2d67ddadf76d91d432
           path: .abap2ui5-ref
           fetch-depth: 1
 
@@ -83,4 +84,5 @@ jobs:
         run: npm run check:ci
         env:
           CAP2UI5_DIR: .cap2ui5-ref
+          CAP2UI5_NEXT_DIR: .cap2ui5-next
           ABAP2UI5_DIR: .abap2ui5-ref

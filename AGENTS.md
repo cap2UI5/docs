@@ -46,7 +46,9 @@ indistinguishable from suppressing a real defect.
 
 ## Generated pages
 
-None. `docs/guide/samples.md` and `scripts/gen-samples.mjs` were deleted with
+`scripts/reference.mjs` generates docs/api/generated.md from the two plugin checkouts before each build. Set CAP2UI5_NEXT_DIR to main. `scripts/llms.mjs` exports the built pages as text.
+
+`docs/guide/samples.md` and `scripts/gen-samples.mjs` were deleted with
 the plugin cutover: the sample catalogue they mirrored belongs to abap2UI5's
 sample repository, not to this site.
 
@@ -86,7 +88,7 @@ Quickstart's box and the samples warning to what npm then has, and move the
 numbers in this section.
 
 **The site describes two things, and says which is which.** verify-refs
-compares against the cap2UI5 checkout it is given — `main` in CI — so that
+compares against the cap2UI5 checkout it is given — the published release in CI — so that
 checkout's pin is the number it accepts (read from `plugin/package.json`, not
 from the stand-in `runtime/package.json`), and a reader installs the newest
 release on npm. What is ahead of npm — under the CHANGELOG's "Unreleased", or
@@ -94,7 +96,7 @@ a version prepared and not tagged — is documented when it appears, and marked
 **not released yet** wherever it stands. Move the mark when the release
 happens; do not present an unreleased thing as installable. `main` can move
 within hours: its pin went from 1.148.0 to 1.149.0 and 0.6.0 was released on
-the day this site caught up with 0.5.0, which is what the weekly check run is
+the day this site caught up with 0.5.0, which is what the daily check run is
 for. Older pins are named only with the plugin version they belong to, and are
 in `docs/.verify-refs-ignore` for that reason.
 
