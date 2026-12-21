@@ -14,18 +14,19 @@ project used to be — see [Where cap2UI5 Comes From](../guide/where-it-comes-fr
   └── node_modules/
       ├── @cap2ui5/cds-plugin  the plugin
       │   ├── cds-plugin.js    mounts the route behind CAP's middlewares
-      │   ├── index.cds        cap2ui5.Drafts, cap2ui5.AgentLog
+      │   ├── index.cds        cap2ui5.Drafts
       │   ├── index.js         defineApp, defineExit, t, z2ui5_cl_ui5_view_builder,
-      │   │                    z2ui5_if_client, abap2js
+      │   │                    z2ui5_if_client, defineScreen
       │   └── lib/
       │       ├── define-app.js    a JS class → something the runtime can call,
       │       │                    and the client main( ) receives
       │       ├── define-exit.js   the user exit, registered
       │       ├── view-builder.js  records a view builder chain for upstream's class
       │       ├── draft-store.js   the draft store, over a CDS entity
-      │       ├── runtime.js       locate the runtime and boot it through
+      │       └── runtime.js       locate the runtime and boot it through
       │       │                    its own entry point
-      │       └── abap2js.js       npx --no-install cap2ui5 abap2js
+      ├── @cap2ui5/abap2js       optional translator and cap2ui5 command
+      ├── @cap2ui5/agent         optional MCP endpoint and cap2ui5.AgentLog
       └── @abap2ui5/node-runtime  abap2UI5 itself, one exact release
           ├── srv/               the entry point a Node host boots through:
           │                      initialize( ), exclusive( ), withSession( ),
@@ -99,10 +100,9 @@ that:
 - it hands `main` the **client**: `z2ui5_if_client` under its own method
   names, over the transpiled, asynchronous one (still reachable as
   `client.raw`);
-- it makes `main` **synchronous**: queries are resolved before it runs, commands
-  are recorded and replayed after, and the placeholders `_event()`, a
-  `_bind()` with options and a view builder chain stand for are substituted
-  once the async calls can be awaited.
+- it records commands and resolves placeholders after `main` returns.
+  Most client methods are synchronous. Await `client.get_app(id)` and
+  `client.app_state_get_href()` inside an async handler.
 
 ## The hazards, and what guards each
 

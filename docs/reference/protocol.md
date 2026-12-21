@@ -12,11 +12,10 @@ the frontend come from one upstream commit. The measurements below are from a
 running server rather than from a specification.
 :::
 
-::: warning This page describes protocol 3 — plugin 0.8.0
-abap2UI5 `1.151.0` breaks the wire: its protocol is **3**. Plugin 0.8.0 hosts
-that runtime; 0.7.0, the release before, hosts runtime 1.149.0 and speaks
-protocol 2. What differs is said where it stands. An app changes nothing for it — a frontend, a test or a
-tool that reads the response does.
+::: info Protocol 3
+Plugin 0.9.0 hosts abap2UI5 `1.152.0` and uses protocol 3, introduced with
+plugin 0.8.0. The historical examples below use the 0.8 runtime. The default
+message box type changed from `show` to `information` in 0.9.0.
 :::
 
 ## The endpoint

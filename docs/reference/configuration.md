@@ -31,7 +31,9 @@ These ship in the plugin's own `package.json` and apply until you override one:
 | `body_parser.limit` | the largest roundtrip body, a larger one gets 413. No default of its own: CAP's `cds.server.body_parser.limit` applies, else `10mb`. A roundtrip carries the app's whole model, so a table of a few thousand rows is an ordinary request |
 | `compression` | `true`: the page, the frontend bundle and every roundtrip of 1 kB or more are gzipped where the browser accepts gzip — with 0.8.0 the bundle goes out as 57 kB instead of 194 kB (measured; up to 0.7.0 the frontend was part of the page). Nothing is compressed twice behind an approuter or ingress that compresses too; `false` leaves the work to it. From 0.8.0 on the gzip is the runtime package's own `compress( )`; for a project nothing changes |
 | `timeout` | since 0.6.0. The milliseconds an app's async `main( )` may take: `60000` unless set, `0` or `false` for no limit. See [One roundtrip at a time](#one-roundtrip-at-a-time) |
-| `agent` | since 0.5.0. Off unless set: `true`, or `{ path, apps, confirm, forbidden, retention }`, switches on the MCP endpoint AI agents operate apps through — see [Agents](../guide/agents) |
+| `max_in_flight` | Maximum number of active and waiting roundtrips in this process. Default `0` disables the cap. Excess requests receive HTTP 503 with `Retry-After: 1`. |
+| `require_overlap` | Require a runtime with cooperative scheduling at startup. Keep the default `false` for runtime `1.152.0`. |
+| `agent` | Requires `@cap2ui5/agent` in 0.9.0. Off unless set: `true`, or `{ path, apps, confirm, forbidden, retention }`, switches on the MCP endpoint AI agents operate apps through — see [Agents](../guide/agents) |
 
 The first three have their defaults in the plugin's `package.json`; the rest
 are read by `plugin/lib/config.js`, which holds theirs. A `timeout` that is
@@ -39,7 +41,7 @@ not a number of milliseconds, an `agent` setting the endpoint does not know and
 an empty `routes` list fail the start, naming the setting.
 
 `"cap2ui5": false` under `cds.requires` switches the plugin off: no route, and
-no `cap2ui5.Drafts` or `cap2ui5.AgentLog` table in the model.
+no `cap2ui5.Drafts` table in the model. The agent package contributes its own [audit model](./database#agentlog).
 
 ::: info `accelerate` is gone with 0.8.0
 Up to 0.7.0 there was one more key, `accelerate`, which switched the runtime's
@@ -126,18 +128,35 @@ There is nothing to add to your own `package.json`.
 | 0.4.0 | `1.146.0` | the frontend's `X-CSRF-Token` handshake with the approuter, `accelerate( )`, `view_display`'s transitions |
 | 0.5.0 | `1.147.0` | flat tables written to JSON directly, the draft kept as a digest, the developer tools as a bundle of their own |
 | 0.6.0, 0.7.0 | `1.149.0` | the windowed table in its first, framework-driven form: `client.window_bind_tab( )` with `t_sort` and `t_filter`, and `window_get_row( )`. The eight obsolete invisible custom controls (`z2ui5.cc.Timer`, `Focus`, `Scrolling`, `Title`, `LPTitle`, `Favicon`, `History`, `Info`) are gone from the frontend: a view that still names one fails to load |
-| 0.8.0 | `1.151.0` | see below |
+| 0.8.0 | `1.151.0` | protocol 3 and app-driven windowing |
+| 0.9.0 | `1.152.0` | separate agent and translator, transactional roundtrips and `defineScreen` |
 
 The plugin's [CHANGELOG](https://github.com/cap2UI5/cap2UI5/blob/main/plugin/CHANGELOG.md)
 has the full list per release. No plugin release pinned the runtime releases
 in between.
 
+### Upgrading from 0.8 to 0.9.0 {#upgrade-09}
+
+The stable plugin pins runtime `1.152.0`. Use the [version guide](../guide/versions)
+to upgrade the plugin and samples together.
+
+- Install `@cap2ui5/abap2js` for translation and `@cap2ui5/agent` for MCP.
+  Move `purgeAgentLog` imports to the agent package and include it when
+  deploying a model that needs the [audit table](./database#agentlog).
+- Use `async main(client)` and await `client.get_app(id)` and
+  `client.app_state_get_href()`. Calling `client.get_app()` without an ID
+  stays synchronous.
+- Replace `client._event_client(…)` with `client.follow_up_action({ val, view, t_arg })`.
+  The default message box type is now `information`.
+- Missing, expired and inaccessible drafts return HTTP 410. Restart the app to
+  create a new draft.
+- A roundtrip commits the draft and writes through the same CAP database
+  transaction together. An exception or timeout rolls them back. External
+  service calls can still have side effects.
+
 ### 0.8.0 and runtime `1.151.0`
 
-`npm add @cap2ui5/cds-plugin` installs 0.8.0, published on 2026-11-27 — the
-release this site describes. While the version starts with 0 a minor release
-may break the API, and this one does. What an app coming from 0.7.0 has to
-change:
+Projects upgrading from 0.7.0 also need to account for the following changes.
 
 - **The windowed table is the app's.**
   `client.window_bind_tab({ val, total, event, window })` binds a result the
@@ -163,10 +182,10 @@ small loader for a frontend bundle. The `accelerate` key is removed, see above.
 
 The runtime resolves as the plugin's own dependency, at the pinned version.
 To load another release, use npm `overrides` in your `package.json`. The log
-names what was loaded at startup — with plugin 0.8.0:
+names what was loaded at startup. Plugin 0.9.0 logs the following lines.
 
 ```
-[cap2ui5] - @abap2ui5/node-runtime 1.151.0 from …/node_modules/@abap2ui5/node-runtime
+[cap2ui5] - @abap2ui5/node-runtime 1.152.0 from …/node_modules/@abap2ui5/node-runtime
 [cap2ui5] - drafts live in cap2ui5.Drafts
 ```
 
@@ -228,13 +247,9 @@ without them. Both are measured, with plugin 0.6.0 on localhost:
   user queued behind it got its 200 right after, and the same user carried on
   from the draft id they had. With the default, the 504 came after 60 seconds.
   A synchronous `main( )` that spun for 3 seconds was not cut off.
-- **A warning.** A roundtrip that waited a second or more for its turn is
-  logged, with the wait and how many were ahead of it — at most once every ten
-  seconds:
-
-  ```
-  [cap2ui5] - a roundtrip waited 1213 ms behind 1 other(s): roundtrips run one at a time per process, so a slow main( ) holds everyone - look for the app that awaits, or run more instances
-  ```
+- **A warning.** In 0.9.0 a slow roundtrip that arrived behind other requests
+  logs its elapsed time and the number of earlier requests. The warning
+  starts with `a roundtrip took … ms behind … other(s)`.
 
 ::: warning Upgrading from 0.5.0
 An app whose async `main( )` legitimately takes longer than a minute fails

@@ -139,7 +139,7 @@ are exactly those of the same chain in an ABAP app, and `_bind()` and
 JavaScript name.
 
 Template literal or builder is a matter of taste in a new app. The builder is
-what an app ported from ABAP already has — and what
+what an app ported from ABAP already has — and what the optional `@cap2ui5/abap2js` command
 [`npx --no-install cap2ui5 abap2js`](./migration-from-abap2ui5#translate-it-cap2ui5-abap2js)
 writes.
 

@@ -40,7 +40,7 @@ not help. Then create the project and add the plugin:
 cds init my-cap2ui5-app --nodejs --add tiny-sample
 cd my-cap2ui5-app
 npm install
-npm add @cap2ui5/cds-plugin
+npm add @cap2ui5/cds-plugin@0.9.0
 ```
 
 `--add tiny-sample` gives the project something to read later: a service
@@ -72,12 +72,10 @@ Your own `server.js`, if you have one, is not touched. Nothing is generated
 into your repository, and there are no frontend files to serve.
 
 ::: info Which version this site describes
-`npm add @cap2ui5/cds-plugin` installs **0.8.0**, on runtime
-`@abap2ui5/node-runtime` `1.151.0` — the release this site describes. This
-Quickstart runs the same on 0.7.0 (runtime 1.149.0); where a page describes
-something that differs — the windowed table, the methods 0.8.0 removes from
-the client, the wire — it says so. The differences are listed under
-[Configuration](../reference/configuration#the-runtime).
+This guide uses **@cap2ui5/cds-plugin 0.9.0** with `@abap2ui5/node-runtime`
+`1.152.0`. The [translator and MCP agent](./versions#stable) are optional
+packages. See [Upgrading from 0.8](../reference/configuration#upgrade-09)
+before changing an existing project.
 :::
 
 ::: info Coming from the package `cap2ui5`
@@ -86,12 +84,12 @@ now only a deprecated placeholder that installs nothing usable. A project that
 has it swaps it:
 
 ```bash
-npm rm cap2ui5 && npm add @cap2ui5/cds-plugin
+npm rm cap2ui5 && npm add @cap2ui5/cds-plugin@0.9.0
 ```
 
 and its app modules import `@cap2ui5/cds-plugin` instead of `cap2ui5`.
 Everything else keeps its name: the configuration `cds.requires.cap2ui5`,
-`cds add cap2ui5`, `npx --no-install cap2ui5 abap2js`, the entity
+`cds add cap2ui5`, the entity
 `cap2ui5.Drafts` and the log `[cap2ui5]`.
 :::
 
@@ -164,9 +162,8 @@ project from `cds init --nodejs`. It takes the app name `HELLO`, so use it inste
 
 Four things worth knowing, and each of them is a rule rather than a style:
 
-- **`main` is synchronous.** No `async`, no `await` — the client's methods
-  need none. Make it `async` only when *your app* does I/O — reading your own
-  entities with `await SELECT.from(Books)`.
+- This example runs synchronously. Use `async main(client)` for database
+  calls, `await client.get_app(id)` and `await client.app_state_get_href()`.
 - **`client.check_on_navigated()` is the render branch, not
   `client.check_on_init()`.** `check_on_navigated()` is also true every time
   the app gets the screen back from a navigation or a value help. An app that
@@ -305,17 +302,14 @@ cap2UI5 app, translated from its ABAP original line for line. Add it to the
 project as a devDependency:
 
 ```bash
-npm add -D @cap2ui5/samples
+npm add -D @cap2ui5/samples@0.5.1
 cds watch
 ```
 
-::: warning The samples name one minor of the plugin
-`@cap2ui5/samples` 0.5.0, the newest on npm, follows abap2UI5's samples at
-1.151.0 and names plugin `^0.8.0` as its peer. A caret range below 1.0 stays
-within one minor, so it installs beside plugin 0.8.0 and not beside 0.7.0,
-where npm stops with `ERESOLVE`. No samples release names 0.7.0 — 0.4.0, the
-one before, names plugin `^0.6.0` — so a project on 0.7.0 updates the plugin
-first.
+::: tip Supported plugin versions
+`@cap2ui5/samples` 0.5.1 supports plugin `^0.8.0 || ^0.9.0`. Its 76 apps
+come from the abap2UI5 samples snapshot at 1.151.0. If npm reports
+`ERESOLVE` when upgrading from samples 0.5.0, [update both packages together](./versions#stable).
 :::
 
 The startup lines gain one line for the package, below `HELLO` and `BOOKS`:

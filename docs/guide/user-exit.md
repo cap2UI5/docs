@@ -51,7 +51,7 @@ unreachable from a CAP project.
 
 So the host binds the exit rather than being asked for it — the same seam the
 [draft store](../reference/database) uses, and the same static the framework's
-own `exit_instantiate( )` writes to. `examples/bookshop/test/exit.test.mjs`
+own `exit_instantiate( )` writes to. `test/project/test/exit.test.mjs`
 measures the effects over the wire: the theme on the page, an added header on
 both the page and the roundtrip response, and the CSRF gate still armed
 because the exit did not touch it.

@@ -19,15 +19,13 @@ Two rules for every method:
   ``client->_event( val = `GO` t_arg = … )`` is
   `client._event({ val: "GO", t_arg: [ … ] })`. A second positional argument,
   or a name the method does not have, throws and lists the parameters.
-- **Synchronous.** Queries are resolved before `main` runs; commands are
-  recorded and carried out **in the order you called them** after it returns.
-  No `await` for anything the client offers.
+- **Timing.** Most calls are synchronous. Use `async main(client)` for
+  `await client.get_app(id)` and `await client.app_state_get_href()`.
+  Commands are replayed in order after `main` returns.
 
-::: info Plugin 0.8.0
-What this page marks "since 0.8.0" — and what it says was removed with 0.8.0 —
-is `@cap2ui5/cds-plugin` 0.8.0 on runtime `1.151.0`, the newest release on
-npm. A project still on 0.7.0 (runtime 1.149.0) has the old set; see
-[Configuration](../reference/configuration#the-runtime).
+::: info Plugin 0.9.0
+The stable plugin hosts runtime `1.152.0`. See the
+[upgrade notes](../reference/configuration#upgrade-09) for breaking changes.
 :::
 
 ## Lifecycle and queries
@@ -47,8 +45,8 @@ npm. A project still on 0.7.0 (runtime 1.149.0) has the old set; see
 | `client.get()` | what the frontend sent with this roundtrip, as plain values under the ABAP component names: `event`, the draft ids (`s_draft`), the browser location (`s_config`), device, focus and scroll information, and `r_event_data` — what a returning app handed over |
 | `client.get_app_prev()` | the app on the other side of the last navigation — inside a called app its caller, back in the caller the app that just returned. A `defineApp` app as its fields' plain values, an ABAP app as the instance |
 | `client.get_app()` | without an id, the running app itself |
-| `client.get_app(id)` | the app behind a draft id. It is read from the draft store **after** `main`, so its fields can be written, not read; hand it to `nav_app_leave()` or `nav_app_call()` |
-| `client.app_state_get_href()` | the absolute link to this app's current state |
+| `await client.get_app(id)` | load another app by draft ID to read or update fields before navigation |
+| `await client.app_state_get_href()` | the absolute link to this app's current state |
 
 `check_on_init()` implies `check_on_navigated()`. See [App Lifecycle](../guide/lifecycle)
 for why rendering only on `check_on_init()` produces a screen that silently
@@ -234,8 +232,8 @@ async main(client) {
 }
 ```
 
-A complete app, with a sort and a filter answered from an array, is
-`examples/bookshop/srv/apps/window.js` in cap2UI5.
+The [bookshop example](https://github.com/cap2UI5/cap2UI5/tree/v0.9.0/examples/bookshop)
+shows explicit paging with a search term and a database query.
 
 - **The framework neither sorts nor filters nor counts.** The app answers a
   request as a `SELECT` with `ORDER BY`, `WHERE`, an offset and a limit would,
@@ -276,7 +274,7 @@ framework-driven table and do not carry over.
 
 | | |
 |---|---|
-| `client.message_box_display(text)` | a dialog with an OK button. `text` may be data — an object, an array — laid out as for an ABAP structure or table |
+| `client.message_box_display(text)` | an information dialog with an OK button since 0.9.0. `text` may be data — an object, an array — laid out as for an ABAP structure or table |
 | `client.message_box_display({ text, type, title, styleclass, onclose, actions, emphasizedaction, initialfocus, details })` | with its options; an object with a `text` key is the parameters by name |
 | `client.message_toast_display(text)` | a transient toast |
 | `client.message_toast_display({ text, duration, onclose })` | with its options |
@@ -314,7 +312,7 @@ declares the event and the delay to the browser, and the one that calls
 | `client.hash_set(val)` | push a hash onto the browser history — see below |
 | `client.hash_replace(val)` | rewrite the hash without a history entry — see below |
 | `client.app_state_set_active(val = true)` | keep this app's state id in the URL |
-| `client.app_state_get_href()` | the link to this state — see [Lifecycle and queries](#lifecycle-and-queries) |
+| `await client.app_state_get_href()` | the link to this state — see [Lifecycle and queries](#lifecycle-and-queries) |
 
 With 0.8.0 `hash_set( )` and `hash_replace( )` write the URL **only for an app
 that owns the hash**: one whose view registered a listener with
@@ -357,8 +355,12 @@ argument itself.
 
 | | |
 |---|---|
-| `_event_client()` | obsolete — the embedded `follow_up_action()` under another name |
 | `set_session_stateful()` | **not supported in a JavaScript app**, throws. The app's state is in its fields, which are in the draft. A *transpiled ABAP* app can call it: since 0.5.0 its session is kept per CAP user, in the process — a restart or a second instance without sticky routing loses it. See [Deployment](../reference/deployment#scaling) |
+
+### Removed with 0.9.0
+
+Replace `client._event_client(…)` with `client.follow_up_action({ val, view, t_arg })`
+in view attributes.
 
 ### Removed with 0.8.0 {#removed-with-0-8-0}
 

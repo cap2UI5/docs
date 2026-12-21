@@ -1,8 +1,7 @@
 # Database Model
 
-cap2UI5 adds **two entities** to your model: `cap2ui5.Drafts`, the session
-state, and — since 0.5.0 — `cap2ui5.AgentLog`, the audit log of the
-[agent endpoint](../guide/agents). That is the whole persistence footprint.
+The plugin adds `cap2ui5.Drafts` to the CDS model. Installing
+`@cap2ui5/agent` also adds `cap2ui5.AgentLog` for the [MCP endpoint](../guide/agents).
 
 ## `cap2ui5.Drafts`
 
@@ -21,7 +20,7 @@ entity Drafts {
 ```
 
 It arrives through the plugin's `package.json#cds.requires`, so `cds deploy`
-creates it — and `cap2ui5.AgentLog`, [below](#agentlog) — beside your
+creates it beside your
 own tables — same database, same connection, same
 transaction, same authorization.
 
@@ -170,7 +169,7 @@ or Postgres the question does not arise.
 ## `cap2ui5.AgentLog` {#agentlog}
 
 Since 0.5.0. One row per tool call of the [agent endpoint](../guide/agents),
-written by the plugin as the user the agent acted as:
+written by the agent package as the user the agent acted as:
 
 ```cds
 entity AgentLog {
@@ -200,31 +199,18 @@ matter here:
 - **It is in no service**, like `cap2ui5.Drafts`. To show it, expose it in a
   service of your own, with a `@restrict` such as `where: 'owner = $user'`.
 
-### The table is there whether the endpoint is on or not
+### Deploying the audit table
 
-The entity is part of the model the plugin contributes, so the next
-`cds deploy` — or `cds build --production` — creates `cap2ui5_AgentLog` in
-**every** project, also in one that never switches the endpoint on. It is
-written only while the endpoint is on. That is deliberate
-([ADR-009](https://github.com/cap2UI5/cap2UI5/blob/main/docs/adr/adr-009-agent-endpoint.md),
-decision 9):
-
-- the database is built from the model where `cds build` runs, and the
-  endpoint is switched on where the server runs — often by an environment
-  variable the build never sees. A conditional table would be missing exactly
-  there;
-- switching the endpoint off would, on the next deploy, drop the table and
-  with it the record of what agents did.
-
-`"cap2ui5": false` under `cds.requires` still removes both tables with the
-plugin.
+The `@cap2ui5/agent` package supplies the audit model even with the MCP
+endpoint switched off. Include the package when building and deploying
+the model if you use the endpoint or need to retain existing audit rows.
+Review schema changes before removing the dependency.
 
 ### Its retention
 
 Rows older than `agent.retention` days — 90 unless set, `0` or `false` for
 never — are deleted on the way of an agent call, at most once an hour per
-process and tenant. `purgeAgentLog( { days } )`, exported by the package since
-0.5.0, runs the same `DELETE` from a job of your own. Both are described under
+process and tenant. `purgeAgentLog( { days } )`, exported by `@cap2ui5/agent` in 0.9.0, runs the same `DELETE` from a job of your own. Both are described under
 [Retention](../guide/agents#retention) on the agent page.
 
 ## Your own tables

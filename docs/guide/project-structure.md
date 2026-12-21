@@ -86,14 +86,11 @@ same one:
 ```json
 {
   "cap2ui5": { "apps": "srv/apps" },
-  "peerDependencies": { "@cap2ui5/cds-plugin": "^0.8.0" }
+  "peerDependencies": { "@cap2ui5/cds-plugin": "^0.9.0" }
 }
 ```
 
-The range names one minor of the plugin, and a package with apps publishes a
-release for each: while the plugin is 0.x a minor release may break the API an
-app is written against. `^0.8.0` is the plugin this site describes, the
-newest on npm.
+The example targets plugin 0.9.x. A package tested on multiple plugin minors can declare a union of ranges. See the [samples compatibility note](./getting-started).
 
 The plugin finds such packages the way CAP finds its plugins: among the
 project's `dependencies`, and outside production among its `devDependencies`
@@ -118,7 +115,7 @@ cannot drift from abap2UI5 — see [Architecture](../reference/architecture).
 
 ::: info The repository is not the product
 [`cap2UI5/cap2UI5`](https://github.com/cap2UI5/cap2UI5) holds `plugin/` (the
-package), `examples/bookshop` (a project that uses it) and `runtime/` (a
+package), `agent/` and `abap2js/` (optional packages), `examples/bookshop` (a project that uses it) and `runtime/` (a
 stand-in for `@abap2ui5/node-runtime` that the repository's own tests build
 from upstream). You consume the packages from npm; you do not clone the
 repository — unless you are working on cap2UI5 itself.

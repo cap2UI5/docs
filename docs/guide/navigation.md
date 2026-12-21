@@ -130,17 +130,15 @@ That is the single most common way to get a screen that does not refresh. See
 ## Writing into the caller: `get_app(id)`
 
 The callee can also set a field of the caller before it leaves, as abap2UI5's
-sample 025 does. `client.get_app(id)` answers the app behind a draft id:
+sample 025 does. In `async main(client)`, load the caller by draft ID.
 
 ```js
-const app_back = client.get_app(client.get().s_draft.id_prev_app_stack);
+const app_back = await client.get_app(client.get().s_draft.id_prev_app_stack);
 app_back.backend_event = "FORM_LEFT";
 client.nav_app_leave(app_back);
 ```
 
-That app is read from the draft store after `main` returns, so what
-`get_app(id)` answers is a **handle whose fields can be written, not read** —
-reading one throws and points to `client.get_app_prev()`. Without an id,
+Since 0.9.0 the awaited app supports both reads and writes. Without an id,
 `client.get_app()` is the running app itself.
 
 ## The URL
@@ -150,7 +148,7 @@ reading one throws and points to `client.get_app_prev()`. Without an id,
 | `client.hash_set("/detail/1")` | push a hash onto the browser history |
 | `client.hash_replace("/detail/2")` | rewrite the hash without a history entry |
 | `client.app_state_set_active()` | keep this app's state id in the URL |
-| `client.app_state_get_href()` | the absolute link to this app's current state |
+| `await client.app_state_get_href()` | the absolute link to this app's current state |
 | `client.get_start_param("name")` | since 0.8.0: one start parameter of the page — the URL query, the launchpad's startupParameters or the intent's query; `""` when there is none |
 
 From 0.8.0 on `hash_set( )` and `hash_replace( )` write the URL only for an app

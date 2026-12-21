@@ -18,8 +18,8 @@ defineApp("ZCL_HELLO", class {
 `client` is abap2UI5's `z2ui5_if_client`, by its ABAP method names:
 `client->check_on_navigated( )` is `client.check_on_navigated()`.
 
-`main` is **synchronous**. Make it `async` only when your app does I/O; the
-client's calls need no `await` either way.
+Simple screens can use a synchronous `main`. Use `async main(client)` for I/O,
+`await client.get_app(id)` and `await client.app_state_get_href()`.
 
 ## The two predicates, and the one that trips people
 
@@ -68,7 +68,7 @@ every method with its parameters:
 | **binding** | `_bind(field)`, `window_bind_tab({ … })`, `_event(name)`, `_event_nav_app_leave()`, `follow_up_action(…)` |
 | **screen** | `view_display(xml)`, `popup_display(xml)` / `popup_destroy()`, `popover_display({ xml, by_id })`, `nest_view_display({ … })` / `nest_view_destroy()`, `nest2_*` |
 | **messages** | `message_box_display(text)`, `message_toast_display(text)` |
-| **navigation** | `nav_app_call(app)`, `nav_app_leave({ event, r_data })`, `get_app(id)`, `hash_set()`, `app_state_set_active()`; since 0.8.0 `get_nav_tag()` |
+| **navigation** | `nav_app_call(app)`, `nav_app_leave({ event, r_data })`, `await client.get_app(id)`, `hash_set()`, `app_state_set_active()`; since 0.8.0 `get_nav_tag()` |
 | **timer** | since 0.8.0: `timer_set({ event, delay_ms })`, `timer_stop()` |
 | **escape hatch** | `raw` — the transpiled `z2ui5_if_client` itself, asynchronous |
 

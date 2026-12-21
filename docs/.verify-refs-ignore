@@ -39,19 +39,20 @@ z2ui5_cl_caps_app_002   # cap2UI5/samples-stack's RFC sample, linked from exampl
 # (`accelerate`, removed with 0.8.0, is deliberately NOT here: the site names
 # it only as the key that went, never as cds.requires.cap2ui5.<option>.)
 cap2ui5.timeout         # the ms an async main( ) may take — config.js timeoutOf( ); since 0.6.0
-cap2ui5.agent           # the MCP endpoint's switch and settings — config.js / lib/agent/policy.js agentConfig( ), since 0.5.0
+cap2ui5.agent           # the MCP endpoint's switch and settings — config.js / agent/lib/policy.js agentConfig( ), since 0.5.0
 
 # --- release numbers that are NOT the pinned runtime release ----------------
 # The pin itself (whatever cap2UI5's main pins) is read from the checkout
 # and never listed here — listing it would keep the old number green after a
 # pin move, which is the one defect the release check exists to catch.
 #
-# The two below WERE pins. They are listed because the site now says which
+# The following versions were pins. They are listed because the site now says which
 # plugin release pinned which runtime (reference/configuration, "The
 # runtime"), and that stays true whatever main pins. The price: a page that
 # still called one of them the current pin would pass — so name them only
 # together with the plugin version they belong to.
 1.146.0                 # the runtime plugin 0.4.0 pinned — history, in the plugin-to-runtime table
 1.147.0                 # the runtime plugin 0.5.0 pinned — history, in the plugin-to-runtime table
-1.149.0                 # the runtime plugins 0.6.0 and 0.7.0 pinned — history, and until 0.8.0 is released the runtime of the newest plugin on npm, which the site says wherever it names the number
+1.149.0                 # plugin 0.6 and 0.7 runtime history
+1.151.0                 # plugin 0.8 runtime history, recorded measurements and the upstream samples snapshot
 1.113.0                 # an OpenUI5 release — a UI5 number, not a framework release
