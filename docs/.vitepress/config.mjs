@@ -81,6 +81,8 @@ export default defineConfig({
             { text: 'What is cap2UI5?',            link: '/guide/what-is-cap2ui5' },
             { text: 'Why cap2UI5?',                link: '/guide/why-cap2ui5' },
             { text: 'Quickstart',                  link: '/guide/getting-started' },
+            { text: "TypeScript", link: "/guide/typescript" },
+            { text: "Choose a UI approach", link: "/guide/choose" },
             { text: 'Project Structure',           link: '/guide/project-structure' }
           ]
         },

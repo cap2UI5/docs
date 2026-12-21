@@ -139,7 +139,7 @@ if (haveApp) {
   for (const f of files) {
     if (!/\.(c|m)?js$/.test(f)) continue;
     const src = fs.readFileSync(path.join(APP, f), "utf8");
-    for (const m of src.matchAll(/defineApp\(\s*["'`]([A-Za-z0-9_]+)["'`]/g)) appIds.add(m[1].toLowerCase());
+    for (const m of src.matchAll(/define(?:App|Screen)\(\s*["'`]([A-Za-z0-9_]+)["'`]/g)) appIds.add(m[1].toLowerCase());
   }
 }
 
@@ -296,7 +296,7 @@ const IMPORT_NAMES_RE = /\bimport\s*\{([^}]*)\}\s*from\s*["'`]@cap2ui5\/cds-plug
 // warning - so it is reported as the old place rather than checked.
 const OPTION_RE = /`(cds\.(?:requires\.)?)?cap2ui5\.([a-z][a-z_]*)`/g;
 // which app ids a PAGE defines itself: a page teaching an app may name it
-const DEFINES_RE = /defineApp\(\s*["'`]([A-Za-z0-9_]+)["'`]/g;
+const DEFINES_RE = /define(?:App|Screen)\(\s*["'`]([A-Za-z0-9_]+)["'`]/g;
 
 // Tokens the docs use that are not claims about this repository — other
 // repos' paths, files the reader creates, placeholder class names. Each is
@@ -353,7 +353,7 @@ for (const file of markdownFiles(DOCS)) {
       if (appIds.has(id) || pageApps.has(id) || IGNORE.has(id)) continue;
       if (!haveApp) continue;
       add(file, n, `?app_start names an app nothing registers: ${m[1]} `
-        + `(no defineApp("${m[1].toUpperCase()}") in the checkout or on this page)`);
+        + `(no defineApp or defineScreen("${m[1].toUpperCase()}") in the checkout or on this page)`);
     }
 
     if (inFence) {
