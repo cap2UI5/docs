@@ -75,7 +75,7 @@ Everything else in this document hangs off these five.
   range-table `IN` ignores sign `E` (exclude → opposite result), unsupported
   comparisons emit `false /* TODO */`, unresolved superclasses become empty
   class stubs.
-- **Sharpest fragility**: `clientSignature()` (`abap2js.js:710-740`) parses
+- **Most brittle point**: `clientSignature()` (`abap2js.js:710-740`) parses
   the hand-written client port with a whitespace-sensitive regex to derive
   the ABAP↔JS calling convention for all 104 samples; a reformat silently
   breaks apps at runtime. No completeness test exists.
@@ -1328,7 +1328,7 @@ packages, so only that org can publish the name.
 Also measured and left alone: `cds.middlewares.before` contains two inert
 `{factory}` placeholder objects that the spread passes to `app.all`. They are
 accepted and harmless, and the auth middleware in the chain is a real function
-that does run — anonymous gets 401, alice 200. It is a fragility (the chain's
+that does run — anonymous gets 401, alice 200. It is a weak point (the chain's
 shape is an undocumented `@sap/cds` internal, exercised here only against the
 development auth kinds) rather than a vulnerability.
 
