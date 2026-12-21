@@ -17,14 +17,15 @@
     "node": ">=22"
   },
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:dev": "node scripts/reference.mjs && vitepress dev docs",
+    "docs:build": "node scripts/reference.mjs && vitepress build docs && node scripts/llms.mjs",
     "docs:preview": "vitepress preview docs",
     "verify": "node scripts/verify-refs.mjs",
     "check": "npm run verify && npm run docs:build",
     "check:ci": "node scripts/verify-refs.mjs --require-checkout && npm run docs:build"
   },
   "devDependencies": {
+    "typescript": "^5.9.3",
     "vitepress": "^1.6.3"
   }
 }

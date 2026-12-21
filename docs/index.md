@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "cap2UI5"
-  text: "Server-driven UI5 for CAP"
+  text: "Build SAPUI5 apps entirely from your CAP backend"
   tagline: >-
     A CAP plugin that hosts abap2UI5's own runtime. Write complete SAPUI5 apps
     as plain JavaScript classes in your CAP project — no separate frontend, no

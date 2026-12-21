@@ -339,7 +339,7 @@ for (const file of markdownFiles(DOCS)) {
     }
 
     // release numbers are claims wherever they stand, prose or example
-    if (PINNED_RELEASE) {
+    if (PINNED_RELEASE && file !== path.join(DOCS, "api", "generated.md")) { // Both manifest pins are read by reference.mjs
       for (const m of line.matchAll(RELEASE_RE)) {
         if (m[0] === PINNED_RELEASE || IGNORE.has(m[0])) continue;
         add(file, n, `names release ${m[0]}, but the checkout pins ${PINNED_RELEASE} `
