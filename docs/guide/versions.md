@@ -22,7 +22,25 @@ npm pkg set "dependencies.@cap2ui5/cds-plugin=0.10.0" "devDependencies.@cap2ui5/
 npm install
 ```
 
+## Compatibility
+
+| Component | Stable or tested combination | What to check |
+| --- | --- | --- |
+| Node.js | 22 and 24 in core CI | Use at least 22.15 for the integration stack. |
+| CAP | CDS 9 with SQLite 2, CDS 10 with SQLite 3 | Use CDS 10 for downloaded projects. |
+| TypeScript | 5.9 for starter projects | Keep the browser compiler separate from the CLI. |
+| UI5 | OpenUI5 from the runtime bootstrap | Check CDN access and the controls used by your app in the target browser. |
+| Runtime | 1.152.0 | One framework turn per process. Scale with multiple processes and shared drafts. |
+
 ## Next
+
+The [organization roadmap](https://github.com/cap2UI5/.github/blob/main/ROADMAP.md)
+tracks the generator preview, queue limits and migration work. Check the
+[project status](https://cap2ui5.github.io/status.html) for the published
+channel and benchmark context. A successful translation means the compiler
+accepted the source. Compare the resulting views, bindings and events with
+the ABAP original before shipping it.
+
 
 [Development signatures](/api/generated#next) come from the plugin's main
 branch at build time. The source link identifies the exact commit.
