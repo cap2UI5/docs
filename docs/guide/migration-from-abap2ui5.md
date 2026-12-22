@@ -1,5 +1,7 @@
 # Migrating from abap2UI5
 
+[Interactive tutorial and UI5 controls](/guide/workbench) · [Compare sample 494](https://cap2ui5.github.io/samples/?mode=both#494)
+
 If you know abap2UI5, you already know cap2UI5. Same pattern, same roundtrip,
 same frontend, same framework — literally the same framework, since the plugin
 runs upstream's own runtime. And the same client: what `main( client )`

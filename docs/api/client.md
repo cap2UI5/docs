@@ -1,5 +1,7 @@
 # API: `client` — `z2ui5_if_client`
 
+[Interactive tutorial and UI5 controls](/guide/workbench) · [Compare sample 494](https://cap2ui5.github.io/samples/?mode=both#494)
+
 The single argument `main` receives. It is abap2UI5's `z2ui5_if_client`, by
 its own method names: `client->check_app_prev_stack( )` is
 `client.check_app_prev_stack()`. [abap2UI5's documentation](https://abap2ui5.github.io/docs/)

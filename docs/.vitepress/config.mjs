@@ -60,6 +60,7 @@ export default defineConfig({
     nav: [
       { text: 'Stable · 0.10.0', items: [{ text: 'Versions and archive', link: '/guide/versions' }, { text: 'Next API', link: '/api/generated#next' }] },
       { text: 'Guide', items: [
+        { text: 'Tutorial and controls', link: '/guide/workbench' },
         { text: 'For developers', link: '/guide/getting-started' },
         { text: 'For managers', link: '/guide/managers' },
         { text: 'For architects', link: '/guide/architects' },
@@ -69,9 +70,14 @@ export default defineConfig({
       { text: 'API', link: '/api/client' },
       { text: 'Reference', link: '/reference/architecture' },
       {
-        text: 'Links',
+        text: 'Tools',
         items: [
           { text: 'Project home', link: 'https://cap2ui5.github.io/' },
+          { text: 'Samples', link: 'https://cap2ui5.github.io/samples/' },
+          { text: 'Layout Editor', link: 'https://cap2ui5.github.io/samples/studio.html?tool=layout' },
+          { text: 'ABAP migration', link: 'https://cap2ui5.github.io/samples/migrate.html' },
+          { text: 'AI App Builder', link: 'https://cap2ui5.github.io/samples/studio.html?tool=builder' },
+          { text: 'AI Agent', link: 'https://cap2ui5.github.io/samples/studio.html?tool=agent' },
           { text: 'Playground', link: 'https://cap2ui5.github.io/samples/lab.html' },
           { text: 'GitHub (cap2UI5)',     link: 'https://github.com/cap2UI5/cap2UI5' },
           { text: 'GitHub (docs)',        link: 'https://github.com/cap2UI5/docs' },
@@ -85,6 +91,7 @@ export default defineConfig({
         {
           text: 'Getting Started',
           items: [
+            { text: 'Tutorial and controls', link: '/guide/workbench' },
             { text: 'What is cap2UI5?',            link: '/guide/what-is-cap2ui5' },
             { text: 'For managers', link: '/guide/managers' },
             { text: 'For architects', link: '/guide/architects' },
