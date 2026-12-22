@@ -1,5 +1,7 @@
 # Quickstart
 
+[Interactive tutorial and UI5 controls](/guide/workbench) · [Compare sample 494](https://cap2ui5.github.io/samples/?mode=both#494)
+
 From an empty directory to a clickable cap2UI5 app, with the commands exactly
 as they run. cap2UI5 is a **CAP plugin**: you add it to a CAP project you
 already have, or to a brand new one. There is no cap2UI5 project to clone.
