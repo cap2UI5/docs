@@ -38,8 +38,10 @@ dialogs.
 From 0.9.0, install the agent alongside the matching plugin. Include it
 in production dependencies if the deployed server needs the endpoint.
 
+If npm does not yet list 0.11.0, use the [release source](./versions#optional-packages-during-a-release).
+
 ```sh
-npm add @cap2ui5/cds-plugin@0.10.0 @cap2ui5/agent@0.10.0
+npm add @cap2ui5/cds-plugin@0.11.0 @cap2ui5/agent@0.11.0
 ```
 
 Deploy the updated CDS model to a persistent database before use. The

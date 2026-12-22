@@ -161,15 +161,21 @@ const PLUGIN_EXPORTS = (() => {
 
 /** the plugin's own configuration keys, from package.json#cds.requires.cap2ui5
  *  (where they live since 0.2.0). `model` there is CAP's own key - the entry's
- *  CDS model - and not a setting of the plugin. Keys the plugin reads without a
- *  default in package.json (body_parser) are in .verify-refs-ignore. */
+ *  CDS model - and not a setting of the plugin. Read the plugin's KNOWN list for
+ *  settings with no package.json default. Never execute the checkout. */
 const PLUGIN_OPTIONS = (() => {
   if (!haveApp) return null;
   try {
     const pkg = JSON.parse(fs.readFileSync(path.join(APP, "plugin", "package.json"), "utf8"));
     const own = pkg.cds?.requires?.cap2ui5;
     if (!own || typeof own !== "object") return null;
-    return new Set(Object.keys(own).filter((k) => k !== "model"));
+    const options = new Set(Object.keys(own).filter((k) => k !== "model"));
+    const config = path.join(APP, "plugin", "lib", "config.js");
+    if (fs.existsSync(config)) {
+      const known = /const KNOWN\s*=\s*(\[[^\]]+\])/.exec(fs.readFileSync(config, "utf8"));
+      if (known) for (const key of JSON.parse(known[1])) options.add(key);
+    }
+    return options;
   } catch { return null; }
 })();
 
@@ -415,7 +421,7 @@ for (const file of markdownFiles(DOCS)) {
       const key = m[2].toLowerCase();
       if (PLUGIN_OPTIONS.has(key) || IGNORE.has(`cap2ui5.${key}`)) continue;
       add(file, n, `cap2ui5.${m[2]} is not a plugin option `
-        + `(package.json#cds.requires.cap2ui5 defines ${[...PLUGIN_OPTIONS].join(", ")})`);
+        + `(plugin configuration defines ${[...PLUGIN_OPTIONS].join(", ")})`);
     }
 
     for (const m of line.matchAll(CLASS_RE)) {

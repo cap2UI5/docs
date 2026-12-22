@@ -10,12 +10,11 @@ intended, not promised. If a limit matters to your project, check the
 
 ## Milestones under review
 
-Stable is plugin 0.10.0 with samples 0.5.2. See [compatibility](./versions#compatibility).
+Stable is plugin 0.11.0 with samples 0.5.3. See [compatibility](./versions#compatibility).
 
 | Target | Acceptance test |
 | --- | --- |
-| 0.10.1 | Compile each gallery TypeScript ZIP with both supported test compilers. |
-| 0.11 | Install the published generator and start all four templates. |
+| Generator preview | Install the published generator and start all four templates. |
 | 0.12 | Measure wait, throughput and isolation on the pinned runtime and candidate. |
 | 0.13 | Rehearse the MTA locally, then validate identity and destinations in a dedicated BTP space. |
 | 0.14 | Track 100 accepted translations separately from apps verified against original ABAP. |
@@ -60,6 +59,8 @@ to two rows; and booting, queueing, sessions and gzip are the runtime
 package's own instead of copies in the plugin. The details are in the plugin's
 [CHANGELOG](https://github.com/cap2UI5/cap2UI5/blob/main/plugin/CHANGELOG.md).
 
+Plugin 0.11.0 adds admission deadlines, CRUD and master-detail starters, and translation of `DELETE itab WHERE` and literal row defaults. All 76 TypeScript exports compile in CI.
+
 Plugin 0.10.0 adds typed controls and event names, CLI project commands and OpenTelemetry metrics. The runtime remains at 1.152.0.
 
 Plugin 0.9.0 hosts runtime 1.152.0. It adds `defineScreen`, commits drafts
@@ -102,7 +103,7 @@ unannotated app.
 The [translator](./migration-from-abap2ui5) in `@cap2ui5/abap2js` knows the ABAP an abap2UI5 app is written
 in and refuses the rest — a field-symbol, `SELECT`, a `sy-` field — with file,
 row and column. What it refuses you translate by hand. Of abap2UI5's 145
-samples at 1.151.0, 76 are in `@cap2ui5/samples` 0.5.2 — 71 translated by
+samples at 1.151.0, 76 are in `@cap2ui5/samples` 0.5.3 — 71 translated by
 `abap2js`, five ported by hand. (0.4.0 had 76 of 138, 73 translated and three
 by hand.)
 
