@@ -184,3 +184,30 @@ health probe. Use CAP's own (`/health`) or a service of yours.
 
 - [**Configuration**](./configuration) — routes, authentication, the runtime
 - [**Database Model**](./database) — what lands in the HDI container
+
+## Next deployment rehearsal
+
+In [samples-stack](https://github.com/cap2UI5/samples-stack) run the following
+from the repository root with Node 22.15+ and the Cloud MTA Build Tool.
+
+```sh
+npm install
+npm test
+npm run test:deployment
+mbt build
+```
+
+This exercises the local tenant tests and checks HANA build output,
+binding names, the XSUAA router and CAP authentication profiles. The MTA
+uses a dedicated XSUAA instance. IAS profile resolution alone does not
+validate a login. Configure destinations, workflow definitions, role
+collections and the Work Zone URL in a dedicated space before a cloud trial.
+See [workshop instructions](https://github.com/cap2UI5/samples-stack/blob/main/WORKSHOPS.md).
+
+## Next capacity settings
+
+For load tests, combine `max_in_flight` with `queue_timeout` in milliseconds
+under `cds.requires.cap2ui5`. The latter expires pool admission before a
+transaction opens. Zero disables each limit. Rejection returns 503 and
+Retry-After. It cannot interrupt work already running. See the
+[measurement procedure](https://github.com/cap2UI5/cap2UI5/blob/main/docs/parallel.md).

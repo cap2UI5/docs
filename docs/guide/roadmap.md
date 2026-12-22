@@ -8,6 +8,19 @@ intended, not promised. If a limit matters to your project, check the
 [issues](https://github.com/cap2UI5/cap2UI5/issues) before you build around it.
 :::
 
+## Milestones under review
+
+Stable is plugin 0.10.0 with samples 0.5.2. See [compatibility](./versions#compatibility).
+
+| Target | Acceptance test |
+| --- | --- |
+| 0.10.1 | Compile each gallery TypeScript ZIP with both supported test compilers. |
+| 0.11 | Install the published generator and start all four templates. |
+| 0.12 | Measure wait, throughput and isolation on the pinned runtime and candidate. |
+| 0.13 | Rehearse the MTA locally, then validate identity and destinations in a dedicated BTP space. |
+| 0.14 | Track 100 accepted translations separately from apps verified against original ABAP. |
+| 1.0 | Publish upgrade tests, API guarantees and deployment evidence. |
+
 ## What just changed
 
 cap2UI5 stopped being a hand-written JavaScript port of abap2UI5 and became a
