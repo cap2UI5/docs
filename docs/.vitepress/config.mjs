@@ -59,13 +59,20 @@ export default defineConfig({
 
     nav: [
       { text: 'Stable · 0.10.0', items: [{ text: 'Versions and archive', link: '/guide/versions' }, { text: 'Next API', link: '/api/generated#next' }] },
-      { text: 'Guide', link: '/guide/what-is-cap2ui5' },
+      { text: 'Guide', items: [
+        { text: 'For developers', link: '/guide/getting-started' },
+        { text: 'For managers', link: '/guide/managers' },
+        { text: 'For architects', link: '/guide/architects' },
+        { text: 'Browser tools', link: '/guide/tools' }
+      ] },
       { text: 'Examples', link: '/examples/hello-world' },
       { text: 'API', link: '/api/client' },
       { text: 'Reference', link: '/reference/architecture' },
       {
         text: 'Links',
         items: [
+          { text: 'Project home', link: 'https://cap2ui5.github.io/' },
+          { text: 'Playground', link: 'https://cap2ui5.github.io/samples/lab.html' },
           { text: 'GitHub (cap2UI5)',     link: 'https://github.com/cap2UI5/cap2UI5' },
           { text: 'GitHub (docs)',        link: 'https://github.com/cap2UI5/docs' },
           { text: 'abap2UI5',             link: 'https://github.com/abap2UI5/abap2UI5' }
@@ -79,6 +86,9 @@ export default defineConfig({
           text: 'Getting Started',
           items: [
             { text: 'What is cap2UI5?',            link: '/guide/what-is-cap2ui5' },
+            { text: 'For managers', link: '/guide/managers' },
+            { text: 'For architects', link: '/guide/architects' },
+            { text: 'Browser tools', link: '/guide/tools' },
             { text: 'Why cap2UI5?',                link: '/guide/why-cap2ui5' },
             { text: 'Quickstart',                  link: '/guide/getting-started' },
             { text: "TypeScript", link: "/guide/typescript" },

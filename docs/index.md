@@ -3,18 +3,24 @@ layout: home
 
 hero:
   name: "cap2UI5"
-  text: "Build SAPUI5 apps entirely from your CAP backend"
-  tagline: >-
-    A CAP plugin that hosts abap2UI5's own runtime. Write complete SAPUI5 apps
-    as plain JavaScript classes in your CAP project — no separate frontend, no
-    XML by hand, no manifest tuning.
+  text: "Build UI5 apps purely in JavaScript"
+  tagline: Write views and events in JavaScript or TypeScript alongside your CAP services.
   image:
     src: /logo.jpeg
     alt: cap2UI5
   actions:
     - theme: brand
-      text: Quickstart
+      text: For developers
       link: /guide/getting-started
+    - theme: alt
+      text: For managers
+      link: /guide/managers
+    - theme: alt
+      text: For architects
+      link: /guide/architects
+    - theme: alt
+      text: Browser tools
+      link: /guide/tools
     - theme: alt
       text: What is cap2UI5?
       link: /guide/what-is-cap2ui5
