@@ -38,6 +38,8 @@ a subset of the class API. Run this screen in a local CAP project.
 
 ## Tools in 0.11.0
 
+If npm does not yet list 0.11.0, use the [release source](./versions#optional-packages-during-a-release).
+
 Install `@cap2ui5/abap2js@0.11.0` as a development dependency for the CLI.
 Run `npx --no-install cap2ui5 doctor` to check the plugin installation or
 `npx --no-install cap2ui5 check` to check types and JavaScript syntax too.
