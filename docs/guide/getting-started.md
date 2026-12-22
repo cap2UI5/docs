@@ -4,6 +4,8 @@ From an empty directory to a clickable cap2UI5 app, with the commands exactly
 as they run. cap2UI5 is a **CAP plugin**: you add it to a CAP project you
 already have, or to a brand new one. There is no cap2UI5 project to clone.
 
+[Try the browser tools](./tools) · [Use TypeScript](./typescript) · [Migrate from ABAP](./migration-from-abap2ui5) · [Client API](../api/client)
+
 ## Prerequisites
 
 - **Node.js 22 or later** — the plugin, `@cap2ui5/cds-plugin`, and
