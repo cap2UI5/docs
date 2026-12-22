@@ -6,7 +6,7 @@ Start with the [JavaScript and TypeScript playground](https://cap2ui5.github.io/
 
 [Browse the gallery](https://cap2ui5.github.io/samples/) by control, category or estimated difficulty. Levels use source length as a rough guide. Favorites and playground drafts are stored in this browser. Use synthetic data. Reset clears the current sample and language draft. Imported code is temporary.
 
-The playground opens the selected source. Examples 493 and 494 have tested interactive previews. Other examples start with a captured view or require local CAP. Editing code uses a limited simulator. TypeScript mode lets you port JavaScript by hand. ABAP mode runs through the translator. Use the converter to export the translation.
+The playground opens the selected source. Examples 050, 382, 493, 494, 516 and 519 have tested events in the browser simulator. Events records submitted values and Changes compares the fields before and after each event. Other examples start with a captured view or require local CAP. Editing code uses a limited simulator. TypeScript mode lets you port JavaScript by hand. ABAP mode runs through the translator. Use the converter to export the translation.
 
 [Follow the tutorial](./workbench) to explore the event cycle and the searchable control catalog.
 
@@ -28,7 +28,6 @@ Select Table, List, Master-detail or Dialog. Use **Add Budget**, **Remove Email*
 
 Try the [browser converter](https://cap2ui5.github.io/samples/studio.html?tool=convert) with the supplied example. Review the result and test each event. For repeatable translation in a project use the local CLI:
 
-If npm does not yet list 0.11.0, use the [release source](./versions#optional-packages-during-a-release).
 
 ```sh
 npm add -D @cap2ui5/abap2js@0.11.0
@@ -42,3 +41,12 @@ Read the [migration guide](./migration-from-abap2ui5) for supported constructs a
 In the [Integration Explorer](https://cap2ui5.github.io/samples/studio.html?tool=integrations), change an ID or amount to inspect simulated OData, RFC, HANA and workflow requests. The [agent demo](https://cap2ui5.github.io/samples/studio.html?tool=agent) accepts a task like **smallest above 500**. Check the selected order and approve or reject it yourself. Both demos use local fixtures. To exercise CAP and MCP, run the [workshops](https://github.com/cap2UI5/samples-stack/blob/main/WORKSHOPS.md).
 
 The builder and agent can use a ready on-device model through the browser Prompt API. With the model switched off, templates interpret form descriptions and rules interpret order searches. The model supplies field labels or search parameters. Application code comes from a fixed generator. Use synthetic data and review generated output before running it.
+
+## Review a migration
+
+Use [batch migration](https://cap2ui5.github.io/samples/migrate.html)
+to inspect the most frequent blockers. The downloaded ZIP includes plain
+text, JSON and HTML reports. Look for file and line numbers on refused
+constructs. Open a single class in the converter and enable synchronized
+scrolling to compare relative positions. Verify generated code against
+the original application before deploying it.

@@ -91,6 +91,8 @@ export default defineConfig({
         {
           text: 'Getting Started',
           items: [
+            { text: 'From example to deployment', link: '/guide/delivery' },
+            { text: 'Upgrade to 0.11', link: '/guide/upgrade-011' },
             { text: 'Tutorial and controls', link: '/guide/workbench' },
             { text: 'What is cap2UI5?',            link: '/guide/what-is-cap2ui5' },
             { text: 'For managers', link: '/guide/managers' },
@@ -160,6 +162,7 @@ export default defineConfig({
           text: 'API Reference',
           items: [
             { text: 'client — z2ui5_if_client', link: '/api/client' },
+            { text: 'Stable and Next signatures', link: '/api/generated' },
             { text: 'App Interface',        link: '/api/app-interface' }
           ]
         }

@@ -22,29 +22,7 @@ npm pkg set "dependencies.@cap2ui5/cds-plugin=0.11.0" "devDependencies.@cap2ui5/
 npm install
 ```
 
-## Optional packages during a release
-
-npm may still list 0.10.x for the agent or translator while the plugin
-is already on 0.11.0. Check the exact version before installing either
-optional package. The 0.10.x packages require a different plugin minor.
-
-```sh
-npm view @cap2ui5/agent@0.11.0 version
-npm view @cap2ui5/abap2js@0.11.0 version
-```
-
-If a version is unavailable, you can build it from the same
-[release commit](https://github.com/cap2UI5/cap2UI5/commit/7ea7cc3e3bc7210a88f10506aa900911bfc8f8c2).
-Run these commands from a CAP project with the plugin installed. Run the final
-installation step for each tool you need. Keep local tarballs
-available to your build until you switch to the registry versions.
-
-```sh
-git clone --branch v0.11.0 --depth 1 https://github.com/cap2UI5/cap2UI5.git ../cap2ui5-release
-npm pack ../cap2ui5-release/agent ../cap2ui5-release/abap2js
-npm add ./cap2ui5-agent-0.11.0.tgz
-npm add -D ./cap2ui5-abap2js-0.11.0.tgz
-```
+[Upgrade from 0.10.x](./upgrade-011) · [Test an app before deployment](./delivery)
 
 ## Compatibility
 
