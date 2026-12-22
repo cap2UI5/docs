@@ -129,11 +129,21 @@ There is nothing to add to your own `package.json`.
 | 0.5.0 | `1.147.0` | flat tables written to JSON directly, the draft kept as a digest, the developer tools as a bundle of their own |
 | 0.6.0, 0.7.0 | `1.149.0` | the windowed table in its first, framework-driven form: `client.window_bind_tab( )` with `t_sort` and `t_filter`, and `window_get_row( )`. The eight obsolete invisible custom controls (`z2ui5.cc.Timer`, `Focus`, `Scrolling`, `Title`, `LPTitle`, `Favicon`, `History`, `Info`) are gone from the frontend: a view that still names one fails to load |
 | 0.8.0 | `1.151.0` | protocol 3 and app-driven windowing |
+| 0.10.0 | `1.152.0` | typed controls, event checks, project commands and OpenTelemetry metrics |
 | 0.9.0 | `1.152.0` | separate agent and translator, transactional roundtrips and `defineScreen` |
 
 The plugin's [CHANGELOG](https://github.com/cap2UI5/cap2UI5/blob/main/plugin/CHANGELOG.md)
 has the full list per release. No plugin release pinned the runtime releases
 in between.
+
+### Upgrading from 0.9 to 0.10.0 {#upgrade-010}
+
+Update the plugin and installed optional packages together using the
+[stable versions](../guide/versions#stable). Samples 0.5.1 exclude plugin
+0.10.0. Use 0.5.2. The runtime stays on 1.152.0. Recompile TypeScript
+screens and check event names against their handler keys. To collect queue
+wait, active requests, roundtrip duration and draft size, initialize your
+OpenTelemetry SDK before CAP loads the plugin.
 
 ### Upgrading from 0.8 to 0.9.0 {#upgrade-09}
 

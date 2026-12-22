@@ -1,6 +1,6 @@
 # Build your first TypeScript screen
 
-For plugin 0.9.0, start with the [quickstart](./getting-started) or open the
+For plugin 0.10.0, start with the [quickstart](./getting-started) or open the
 [code lab](https://cap2ui5.github.io/samples/lab.html), choose TypeScript
 and download the counter ZIP. Use Node 22 or later. Run `npm install` and
 `npm start`. The starter compiles `src/app.ts` into `srv/apps` before CAP
@@ -36,13 +36,16 @@ The field name comes from the state factory. Keep connections and other
 request-local objects outside that persisted state. The browser lab simulates
 a subset of the class API. Run this screen in a local CAP project.
 
-## Next preview
+## Tools in 0.10.0
 
-The proposed creator and typed control helper are development features.
-Follow the [source instructions](https://github.com/cap2UI5/cap2UI5/tree/main/create)
-to pack the creator locally. Use `create-cap2ui5 books --ts --bookshop`.
-The development CLI adds `add app Customers`, `add sample 493`, `doctor`,
-`check` and `upgrade`. Install the samples before copying one. Review changes
-to dependency pins and reinstall before testing. The development declarations
-also check event names against handlers and suggest properties on common
-controls. See [versions](./versions) before using these in a stable project.
+Install `@cap2ui5/abap2js@0.10.0` as a development dependency for the CLI.
+Run `npx --no-install cap2ui5 doctor` to check the plugin installation or
+`npx --no-install cap2ui5 check` to check types and JavaScript syntax too.
+Use `npx --no-install cap2ui5 add app Customers` for another screen.
+After installing the samples, try `npx --no-install cap2ui5 add sample 493`.
+
+The plugin infers event names from the handlers. The `control` helper checks
+properties for Button, Input, SearchField, Text, Title and CheckBox.
+See the [type tests](https://github.com/cap2UI5/cap2UI5/blob/v0.10.0/test/project/test/screen.types.ts)
+for examples. The standalone [creator](https://github.com/cap2UI5/cap2UI5/tree/v0.10.0/create)
+is available from source.

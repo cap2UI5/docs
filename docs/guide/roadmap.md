@@ -47,6 +47,8 @@ to two rows; and booting, queueing, sessions and gzip are the runtime
 package's own instead of copies in the plugin. The details are in the plugin's
 [CHANGELOG](https://github.com/cap2UI5/cap2UI5/blob/main/plugin/CHANGELOG.md).
 
+Plugin 0.10.0 adds typed controls and event names, CLI project commands and OpenTelemetry metrics. The runtime remains at 1.152.0.
+
 Plugin 0.9.0 hosts runtime 1.152.0. It adds `defineScreen`, commits drafts
 and app changes together and moves the translator and agent into separate
 packages. See [Upgrading from 0.8](../reference/configuration#upgrade-09).
@@ -87,8 +89,8 @@ unannotated app.
 The [translator](./migration-from-abap2ui5) in `@cap2ui5/abap2js` knows the ABAP an abap2UI5 app is written
 in and refuses the rest — a field-symbol, `SELECT`, a `sy-` field — with file,
 row and column. What it refuses you translate by hand. Of abap2UI5's 145
-samples at 1.151.0, 76 are in `@cap2ui5/samples` 0.5.1 — 72 translated by
-`abap2js`, four ported by hand. (0.4.0 had 76 of 138, 73 translated and three
+samples at 1.151.0, 76 are in `@cap2ui5/samples` 0.5.2 — 71 translated by
+`abap2js`, five ported by hand. (0.4.0 had 76 of 138, 73 translated and three
 by hand.)
 
 ### UI5 comes from the CDN, and only from the CDN

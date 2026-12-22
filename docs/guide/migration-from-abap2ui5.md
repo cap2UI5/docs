@@ -142,7 +142,7 @@ In 0.9.0 the translator ships separately and installs the ABAP parser
 as a dependency. Add it to the CAP project that uses the plugin.
 
 ```bash
-npm add -D @cap2ui5/abap2js@0.9.0
+npm add -D @cap2ui5/abap2js@0.10.0
 npx --no-install cap2ui5 abap2js src/zcl_my_app.clas.abap --out srv/apps
 ```
 
@@ -174,12 +174,12 @@ by index — `itab[ n ]` and `itab[ n ]-component`, the row counted from 1, so
 the app-driven `window_bind_tab( )`, whose `total = mv_total` goes by the
 attribute's name. It refuses `window_get_row( )` and `_bind_edit( )`, which
 the interface no longer has. The options and the details of the translation are in the
-[translator README](https://github.com/cap2UI5/cap2UI5/tree/v0.9.0/abap2js).
+[translator README](https://github.com/cap2UI5/cap2UI5/tree/v0.10.0/abap2js).
 
 How far "line for line" goes is measured, not claimed: the
-[`@cap2ui5/samples`](https://github.com/cap2UI5/samples) package, 0.5.1 on
+[`@cap2ui5/samples`](https://github.com/cap2UI5/samples) package, 0.5.2 on
 npm, follows abap2UI5's samples at 1.151.0: 76 of its 145 samples as cap2UI5
-apps — 72 of them written by `abap2js`, four ported by hand (011, 176, 488 and
+apps — 71 of them written by `abap2js`, five ported by hand (011, 176, 488, 498 and
 503) — and a differential test serves each beside
 its transpiled ABAP original and compares every roundtrip. Add it with
 `npm add -D @cap2ui5/samples`, and each sample starts under its ABAP class

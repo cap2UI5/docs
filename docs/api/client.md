@@ -232,7 +232,7 @@ async main(client) {
 }
 ```
 
-The [bookshop example](https://github.com/cap2UI5/cap2UI5/tree/v0.9.0/examples/bookshop)
+The [bookshop example](https://github.com/cap2UI5/cap2UI5/tree/v0.10.0/examples/bookshop)
 shows explicit paging with a search term and a database query.
 
 - **The framework neither sorts nor filters nor counts.** The app answers a
