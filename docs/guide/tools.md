@@ -29,7 +29,7 @@ Select Table, List, Master-detail or Dialog. Use **Add Budget**, **Remove Email*
 Try the [browser converter](https://cap2ui5.github.io/samples/studio.html?tool=convert) with the supplied example. Review the result and test each event. For repeatable translation in a project use the local CLI:
 
 ```sh
-npm add -D @cap2ui5/abap2js@0.10.0
+npm add -D @cap2ui5/abap2js@0.11.0
 npx --no-install cap2ui5 abap2js src/zcl_my_app.clas.abap --out srv/apps
 ```
 

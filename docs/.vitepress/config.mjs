@@ -58,7 +58,7 @@ export default defineConfig({
     siteTitle: 'cap2UI5',
 
     nav: [
-      { text: 'Stable · 0.10.0', items: [{ text: 'Versions and archive', link: '/guide/versions' }, { text: 'Next API', link: '/api/generated#next' }] },
+      { text: 'Stable · 0.11.0', items: [{ text: 'Versions and archive', link: '/guide/versions' }, { text: 'Next API', link: '/api/generated#next' }] },
       { text: 'Guide', items: [
         { text: 'Tutorial and controls', link: '/guide/workbench' },
         { text: 'For developers', link: '/guide/getting-started' },

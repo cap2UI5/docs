@@ -58,7 +58,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cap2UI5/cap2UI5
-          ref: e7d6a9439d1a1e2652b48e68a6d8e751da5be20d
+          ref: 7ea7cc3e3bc7210a88f10506aa900911bfc8f8c2
           path: .cap2ui5-ref
           fetch-depth: 1
 

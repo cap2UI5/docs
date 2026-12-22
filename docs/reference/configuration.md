@@ -130,11 +130,21 @@ There is nothing to add to your own `package.json`.
 | 0.6.0, 0.7.0 | `1.149.0` | the windowed table in its first, framework-driven form: `client.window_bind_tab( )` with `t_sort` and `t_filter`, and `window_get_row( )`. The eight obsolete invisible custom controls (`z2ui5.cc.Timer`, `Focus`, `Scrolling`, `Title`, `LPTitle`, `Favicon`, `History`, `Info`) are gone from the frontend: a view that still names one fails to load |
 | 0.8.0 | `1.151.0` | protocol 3 and app-driven windowing |
 | 0.10.0 | `1.152.0` | typed controls, event checks, project commands and OpenTelemetry metrics |
+| 0.11.0 | `1.152.0` | queue timeout, new CLI starters and ABAP table translation |
 | 0.9.0 | `1.152.0` | separate agent and translator, transactional roundtrips and `defineScreen` |
 
 The plugin's [CHANGELOG](https://github.com/cap2UI5/cap2UI5/blob/main/plugin/CHANGELOG.md)
 has the full list per release. No plugin release pinned the runtime releases
 in between.
+
+### Upgrading from 0.10 to 0.11.0 {#upgrade-011}
+
+Update the plugin, agent and translator together to 0.11.0 if installed.
+Use [samples 0.5.3](../guide/versions#stable) for compatibility. Runtime
+1.152.0 stays pinned. Existing projects keep their admission behavior.
+To expire requests before a database transaction starts, set
+`cds.requires.cap2ui5.queue_timeout` in milliseconds. Zero disables the
+deadline. Expired requests receive HTTP 503 with `Retry-After: 1`.
 
 ### Upgrading from 0.9 to 0.10.0 {#upgrade-010}
 

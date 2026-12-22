@@ -37,7 +37,7 @@ then `cds deploy` once. `cap2ui5.Drafts` is created along with your own tables.
 | **The entities** | `cap2ui5.Drafts` and, with `@cap2ui5/agent` installed, `cap2ui5.AgentLog` deploy through your normal `db` module, HDI container included. Nothing special — but an upgrade to 0.5.0 adds a table, so it needs a deploy |
 | **Authentication** | whatever `cds.requires.auth` is — the route runs behind CAP's own chain. Verified for `jwt`, `xsuaa` and `ias`, not only for the development kinds |
 | **Scaling** | a JavaScript app's state is in the database, not in memory, so a second instance is a second instance: no sticky sessions, no shared cache. Two things to know — see [Scaling](#scaling) |
-| **The runtime** | `@cap2ui5/cds-plugin` pins `@abap2ui5/node-runtime` exactly (`1.152.0` for 0.10.0; the [table](./configuration#the-runtime) has the others). Commit your `package-lock.json` and a redeploy installs the same release |
+| **The runtime** | `@cap2ui5/cds-plugin` pins `@abap2ui5/node-runtime` exactly (`1.152.0` for 0.11.0; the [table](./configuration#the-runtime) has the others). Commit your `package-lock.json` and a redeploy installs the same release |
 
 ## Scaling
 
@@ -71,7 +71,7 @@ later request of every user; that is fixed, not a behaviour to plan for.
 ## Pin the plugin
 
 ```json
-{ "dependencies": { "@cap2ui5/cds-plugin": "^0.10.0" } }
+{ "dependencies": { "@cap2ui5/cds-plugin": "^0.11.0" } }
 ```
 
 The caret range keeps updates within 0.9.x. Check the
@@ -185,7 +185,7 @@ health probe. Use CAP's own (`/health`) or a service of yours.
 - [**Configuration**](./configuration) — routes, authentication, the runtime
 - [**Database Model**](./database) — what lands in the HDI container
 
-## Next deployment rehearsal
+## Deployment rehearsal
 
 In [samples-stack](https://github.com/cap2UI5/samples-stack) run the following
 from the repository root with Node 22.15+ and the Cloud MTA Build Tool.
@@ -204,7 +204,7 @@ validate a login. Configure destinations, workflow definitions, role
 collections and the Work Zone URL in a dedicated space before a cloud trial.
 See [workshop instructions](https://github.com/cap2UI5/samples-stack/blob/main/WORKSHOPS.md).
 
-## Next capacity settings
+## Capacity settings
 
 For load tests, combine `max_in_flight` with `queue_timeout` in milliseconds
 under `cds.requires.cap2ui5`. The latter expires pool admission before a

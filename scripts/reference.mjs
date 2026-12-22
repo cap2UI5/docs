@@ -15,7 +15,7 @@ for (const [channel, dir] of [['Stable', process.env.CAP2UI5_DIR], ['Next', proc
   const sha = execFileSync('git',['-C',dir,'rev-parse','HEAD'],{encoding:'utf8'}).trim()
   const pin = pkg.dependencies['@abap2ui5/node-runtime']
   if (channel === 'Stable') {
-    assert.equal(pkg.version,'0.10.0')
+    assert.equal(pkg.version,'0.11.0')
     assert.equal(pin,'1.152.0')
   }
   const source = ts.createSourceFile('index.d.ts', read('index.d.ts'), ts.ScriptTarget.Latest, true)

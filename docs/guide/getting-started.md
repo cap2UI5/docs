@@ -44,7 +44,7 @@ not help. Then create the project and add the plugin:
 cds init my-cap2ui5-app --nodejs --add tiny-sample
 cd my-cap2ui5-app
 npm install
-npm add @cap2ui5/cds-plugin@0.10.0
+npm add @cap2ui5/cds-plugin@0.11.0
 ```
 
 `--add tiny-sample` gives the project something to read later: a service
@@ -76,7 +76,7 @@ Your own `server.js`, if you have one, is not touched. Nothing is generated
 into your repository, and there are no frontend files to serve.
 
 ::: info Which version this site describes
-This guide uses **@cap2ui5/cds-plugin 0.10.0** with `@abap2ui5/node-runtime`
+This guide uses **@cap2ui5/cds-plugin 0.11.0** with `@abap2ui5/node-runtime`
 `1.152.0`. The [translator and MCP agent](./versions#stable) are optional
 packages. See [Upgrading from 0.8](../reference/configuration#upgrade-09)
 before changing an existing project.
@@ -88,7 +88,7 @@ now only a deprecated placeholder that installs nothing usable. A project that
 has it swaps it:
 
 ```bash
-npm rm cap2ui5 && npm add @cap2ui5/cds-plugin@0.10.0
+npm rm cap2ui5 && npm add @cap2ui5/cds-plugin@0.11.0
 ```
 
 and its app modules import `@cap2ui5/cds-plugin` instead of `cap2ui5`.
@@ -306,12 +306,12 @@ cap2UI5 app, translated from its ABAP original line for line. Add it to the
 project as a devDependency:
 
 ```bash
-npm add -D @cap2ui5/samples@0.5.2
+npm add -D @cap2ui5/samples@0.5.3
 cds watch
 ```
 
 ::: tip Supported plugin versions
-`@cap2ui5/samples` 0.5.2 supports plugin `^0.8.0 || ^0.9.0 || ^0.10.0`. Its 76 apps
+`@cap2ui5/samples` 0.5.3 supports plugin `^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0`. Its 76 apps
 come from the abap2UI5 samples snapshot at 1.151.0. If npm reports
 `ERESOLVE` when upgrading from samples 0.5.0, [update both packages together](./versions#stable).
 :::

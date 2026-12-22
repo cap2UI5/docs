@@ -81,7 +81,7 @@ a value by reference. That is close enough for a machine to do it:
 With `@cap2ui5/abap2js` installed, `npx --no-install cap2ui5 abap2js` translates an abap2UI5 app class into a
 cap2UI5 app, line for line, and refuses what it does not know rather than guess — see
 [Migrating from abap2UI5](./migration-from-abap2ui5#translate-it-cap2ui5-abap2js).
-[`@cap2ui5/samples`](https://github.com/cap2UI5/samples) 0.5.2 is 76 of
+[`@cap2ui5/samples`](https://github.com/cap2UI5/samples) 0.5.3 is 76 of
 abap2UI5's 145 samples as cap2UI5 apps, 71 of them translated that way.
 
 ## Which one do I want?

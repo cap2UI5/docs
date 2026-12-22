@@ -33,8 +33,8 @@ abap2UI5 builds itself.
 | `@abap2ui5/node-runtime` | abap2UI5: upstream's ABAP, downported and transpiled over open-abap, with the UI5 frontend, which the page its GET answers with loads from the same route — backend and frontend from one commit. Since 0.8.0 it also brings what a Node host needs: the plugin boots it, queues the roundtrips, keeps stateful sessions and gzips through the package's own entry point |
 | `@cap2ui5/samples` | abap2UI5's samples as cap2UI5 apps. Optional: added to a project, they run beside its own apps — see [Apps from a package](./project-structure#apps-from-a-package) |
 
-Plugin 0.10.0 installs runtime `1.152.0`. Use the same minor version for the
-agent and translator. Samples 0.5.2 support the 0.8, 0.9 and 0.10 plugin lines.
+Plugin 0.11.0 installs runtime `1.152.0`. Use the same minor version for the
+agent and translator. Samples 0.5.3 support the 0.8, 0.9, 0.10 and 0.11 plugin lines.
 See [Versions](./versions) for install commands.
 
 Up to 0.2.0 the plugin was the unscoped
