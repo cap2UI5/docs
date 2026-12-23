@@ -143,7 +143,6 @@ in ABAP: `check_on_init()` is this instance's first roundtrip only, and
 In 0.9.0 the translator ships separately and installs the ABAP parser
 as a dependency. Add it to the CAP project that uses the plugin.
 
-If npm does not yet list 0.11.0, use the [release source](./versions#optional-packages-during-a-release).
 
 ```bash
 npm add -D @cap2ui5/abap2js@0.11.0

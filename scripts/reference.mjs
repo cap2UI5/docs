@@ -24,10 +24,17 @@ for (const [channel, dir] of [['Stable', process.env.CAP2UI5_DIR], ['Next', proc
   const methods = client.members.filter(ts.isMethodSignature)
   for(const name of ['_bind','_event','view_display','check_on_navigated'])
     assert(methods.some(m=>m.name.getText()===name),channel+' missing '+name)
+  const exported=source.statements.filter(s=>s.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword) && s.name)
+  const signatures=exported.map(s=>{
+    const name=s.name.getText()
+    const line=source.getLineAndCharacterOfPosition(s.getStart()).line+1
+    const entries=name==='Client'?methods.map(m=>'#### '+m.name.getText()+'\n\n```ts\n'+m.getText()+'\n```').join('\n\n'):'```ts\n'+s.getText()+'\n```'
+    return '### '+name+'\n\n[Declaration](https://github.com/cap2UI5/cap2UI5/blob/'+sha+'/plugin/index.d.ts#L'+line+')\n\n'+entries
+  })
   const section = channel==='Next' ? 'Development snapshot. Use a source checkout. Package names and versions can change before publication.' : 'Published plugin '+pkg.version+'.'
   const root = 'https://github.com/cap2UI5/cap2UI5/blob/'+sha
   pages.push('## '+channel+'\n\n'+section+' [Source '+sha.slice(0,7)+']('+root+'/plugin/index.d.ts) · Runtime '+pin+
     '\n\n[Plugin guide]('+root+'/plugin/README.md) · [Changes]('+root+'/plugin/CHANGELOG.md)\n\n'+
-    methods.map(m=>'\x60\x60\x60ts\n'+m.getText()+'\n\x60\x60\x60').join('\n\n'))
+    signatures.join('\n\n'))
 }
-fs.writeFileSync('docs/api/generated.md','# Client signatures\n\n'+(pages.join('\n\n')||'Set CAP2UI5_DIR and CAP2UI5_NEXT_DIR to generate the reference.'))
+fs.writeFileSync('docs/api/generated.md','# Plugin API signatures\n\n'+(pages.join('\n\n')||'Set CAP2UI5_DIR and CAP2UI5_NEXT_DIR to generate the reference.'))
